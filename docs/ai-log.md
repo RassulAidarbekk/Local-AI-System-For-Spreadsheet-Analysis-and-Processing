@@ -86,3 +86,13 @@ Date: 19 December 2026
 - The legal reading of Laws 94-V and 230-VIII is not legal advice and is not yet agreed with the supervisor.
 - A passing test suite does not show that model answers are correct.
 
+
+---
+
+# Part 3: MTR (Midterm Review)
+
+Tool: Claude Sonnet 5.6, claude.ai, 27 December 2026. Key prompt: "there is previous assignment 2 report and we need to do midterm report and prototype I want some UI parts that will work".
+
+AI output: ui/app.py, src/assistant/history.py, tests/test_history.py, scripts/progress.py, docs/tasks.csv, risk update, report draft. Checked in the tool's environment: 21 tests passed, 9 Docker tests skipped; browser test of the interface with a stand-in model. Team check: not yet recorded.
+
+Team run, 27 December 2026: the interface was run with gemma4:e4b on a 17-row task file; the answer (17) was correct.

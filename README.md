@@ -50,3 +50,29 @@ Ask one question (needs Ollama with the model in LLM_MODEL):
     python scripts/demo.py examples/sales.csv "Total amount by region?"
 Model spike against Baseline 1:
     python scripts/spike.py
+
+## How to run the app (Windows)
+
+Requirements: Python 3.12, Docker Desktop (running), Ollama.
+
+First time:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+docker build -f sandbox/Dockerfile -t spreadsheet-sandbox .
+ollama pull gemma4:e4b
+```
+
+Every time:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+$env:LLM_MODEL = "gemma4:e4b"
+streamlit run ui/app.py
+```
+
+Open http://localhost:8501, upload `examples/sales.csv` and ask `Total amount by region?`.
+
+Run the tests with `pytest`. Stop the app with Ctrl + C.

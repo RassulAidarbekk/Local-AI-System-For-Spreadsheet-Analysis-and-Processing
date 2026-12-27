@@ -17,3 +17,9 @@ Qualitative level from probability and impact (H, M, L). Cost = impact hours × 
 | R12 | A library or model update breaks results | 0.25 | L | 18,000 (6 h) | 4,500 | R | Pin versions; record model digest |
 
 **Financial view.** Software is free; planned cash cost is 0 KZT. Notional labour is 603,000 KZT (201 h). Total risk EV is 196,750 KZT: 58,000 KZT in cash (R02, R09, R11) and about 46 h of work. The 46 h exceed the 39 h buffer, so if risks occur, cleaning (T13, 10 h) is dropped first, which raises the buffer to 49 h.
+
+## Update for MTR, 27 December 2026 (proposed)
+- R01 unchanged (P 0.40): the spike scored 10/10, but only 10 easy questions on 6 rows.
+- R02 P 0.30 -> 0.20: median code answer 4.1 s in the spike; large files not yet measured. EV 34,800 KZT.
+- R13 new (occurred once): the model invents data instead of using the file. P 0.30, cost 30,000 KZT (10 h), EV 9,000 KZT, owner Rassul. Response: prompt and policy fix, verifier (FR-08).
+- Total EV: 188,350 KZT (was 196,750).
