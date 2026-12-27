@@ -23,7 +23,7 @@ Supervisor: Abzal Kyzyrkanov.
 Scope and current status
 Included: xlsx files with several sheets, formulas, merged cells and messy headers. CSV as a simple import. Questions in natural language. Excel formula generation. Cleaning suggestions. Saving results to a new sheet or a new file. Ollama. Login and activity log.
 Not included: training our own models, cloud hosting, macros, old xls files, many users editing at the same time.
-Status on 24 October 2026: research, design and planning are done. We have mockups and API examples. Coding of the backend and the Excel module starts next.
+Status at PA2 (December 2026): requirements, design and plan are done; a proof of concept of the sandboxed code execution works. API, login, log and interface are not built yet.
 
 Technologies
 Python, Ollama, FastAPI, openpyxl, pandas, Streamlit, Docker for running generated code safely, SQLite, pytest and Git. The reasons are in docs/technology_comparison.md.
@@ -32,16 +32,21 @@ Links
 YouTrack: (https://damirzarkesh.youtrack.cloud/issues)
 
 Documents
-Proposal and scope: docs/proposal.md
-Evidence that the problem is real: docs/evidence_of_relevance.md
-Literature review: docs/literature_review.md
-Existing systems: docs/system_comparison.md
-Technology choices: docs/technology_comparison.md
-Requirements: docs/requirements.md
-Architecture and diagrams: docs/architecture.md and the diagrams folder
-Testing and evaluation plan: docs/verification_plan.md
-Management and risks: docs/project_management.md
-Supervisor feedback: docs/supervisor_feedback.md
+Requirements and acceptance tests: docs/requirements.md
+Standards check: docs/standards_check.md
+Architecture: docs/architecture.md, diagrams/, decisions in docs/adr/
+Proof of concept results: docs/poc_results.md
+API examples and mock-ups: docs/api_examples.md, prototype/mockups.md
+Verification plan: docs/verification_plan.md
+Plan, risks, management: docs/project_plan.md, docs/risk_register.md, docs/project_management.md
+PA1: docs/proposal.md, docs/evidence_of_relevance.md, docs/literature_review.md, docs/system_comparison.md, docs/technology_comparison.md
+Supervisor feedback and AI log: docs/supervisor_feedback.md, docs/ai-log.md
 
-How to run and test
-Not available yet. We will add it as soon as there is code that runs. A config example is in config/config.example.env.
+How to run and test (needs Docker and Python 3.10+)
+    docker build -f sandbox/Dockerfile -t spreadsheet-sandbox .
+    pip install -r requirements.txt
+    pytest
+Ask one question (needs Ollama with the model in LLM_MODEL):
+    python scripts/demo.py examples/sales.csv "Total amount by region?"
+Model spike against Baseline 1:
+    python scripts/spike.py

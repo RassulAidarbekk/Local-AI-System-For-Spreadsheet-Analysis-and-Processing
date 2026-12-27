@@ -1,4 +1,6 @@
-# AI Use Log: Pre-Defense 1 (PA1)
+# AI Use Log
+
+# Part 1: Pre-Defense 1 (PA1)
 
 **Project:** Local AI System for Spreadsheet Analysis and Processing
 **Team:** Rassul Aidarbek and Damir Zarkesh, group SE-2411, Astana IT University
@@ -45,3 +47,42 @@ The team takes full responsibility for the content of all submitted documents. A
 
 Rassul Aidarbek, Damir Zarkesh
 Date: 19 December 2026
+
+---
+
+# Part 2: PA2 (Project Plan, Requirements and Design)
+
+**Log date:** 27 December 2026
+
+## 1. Tool and Scope of Use
+
+| Item | Details |
+|---|---|
+| Tool | Claude (Anthropic), claude.ai chat interface |
+| Model / version | Sonnet 5.6 |
+| Purpose | PA2 report, proof-of-concept code and tests, design documents, setup help and debugging |
+| Used for source code | Yes: the proof of concept, its tests, the spike and demo scripts, and additions to the UI mock-up |
+| Data shared with the tool | PA1 report, PA2 task description, public repository, terminal output from a team computer (includes a Windows user name and folder paths). No confidential spreadsheets |
+
+## 2. Usage Record
+
+| # | Date | Task | Prompt (summary) | AI output | Team check | Outcome |
+|---|---|---|---|---|---|---|
+| 1 | 27 Dec 2026 | PA2 draft | "here is our previous assginment and new one you need to do 2nd one here is github link if you need one" (PA1 report, PA2 task and repository link given) | Report, code, tests, diagrams, ADRs, plan, risk register, repository documents | Files unpacked into the repository | Used as the PA2 draft |
+| 2 | 27 Dec 2026 | Setup | How to run it; which local model is installed; Docker options; Python and Docker errors | Commands and explanations | Python 3.12 environment set up, sandbox image built | 27 of 27 tests passed on Windows |
+| 3 | 27 Dec 2026 | Model run | Shared a timeout error and `ollama run --verbose` output | Suggested a longer time limit, thinking off, and checking warm-up | Demo run with gemma4:e4b | Demo completed |
+| 4 | 27 Dec 2026 | Defect | Shared the demo output | Found that the model had invented data from the sample rows; prompt and policy fix with a new test (28 of 28 passed in the tool's environment) | Demo rerun gave correct totals on a team computer | Fix confirmed |
+| 5 | 27 Dec 2026 | Final documents | Asked to update the AI log and report with the work done | This log and the updated report | Not yet recorded | Submission version |
+| 6 | 27 Dec 2026 | Spike results | Shared demo and `spike.py` output | Added results to the report and this log | Spike run on a team computer: code execution 10/10, Baseline 1 6/10 | Recorded in docs/spike_results.md |
+
+## 3. Verification Status
+
+- Checked on a team computer (Rassul Aidarbek): installation, sandbox image build, 27 automated tests, demo runs, the invented-data fix, the model spike (10 questions).
+- Also checked: the 28-test suite after the fix (all passed). Not yet recorded: review of the code, documents, estimates, risk values and cited standards and laws by both members.
+
+## 4. Known Limitations
+
+- Estimates, probabilities, rates and the schedule are AI proposals.
+- The legal reading of Laws 94-V and 230-VIII is not legal advice and is not yet agreed with the supervisor.
+- A passing test suite does not show that model answers are correct.
+

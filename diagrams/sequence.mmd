@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor U as User
+    participant A as API
+    participant P as Pipeline
+    participant M as Ollama
+    participant S as Sandbox
+    participant L as Log
+    U->>A: question, file id, token
+    A->>A: check token and file owner
+    A->>P: ask
+    P->>M: question + schema + 3 rows
+    M-->>P: Python code
+    P->>P: policy check
+    P->>S: run code, file read-only
+    S-->>P: result or error
+    opt error or blocked (one retry)
+        P->>M: prompt + error
+        M-->>P: corrected code
+        P->>P: policy check
+        P->>S: run
+        S-->>P: result or error
+    end
+    P->>P: verify numbers (planned)
+    P-->>A: status, result, code, warning
+    A->>L: one entry
+    A-->>U: answer and code

@@ -1,7 +1,7 @@
 Supervisor Feedback
 
 Supervisor: Abzal Kyzyrkanov
-Meeting date: 17.10.20206
+Meeting date: 17.10.2026
 
 1. What the supervisor said
 He advised us to use Ollama to run the language model locally.
@@ -17,3 +17,7 @@ Our computers are strong enough for a local model, as we told the supervisor. We
 
 3. Follow up
 We will show the first working backend and Excel module at the next supervisor meeting.
+
+4. How the advice was addressed by PA2
+Ollama: docs/adr/ADR-001.md and src/assistant/llm.py. Focus on Excel and Python: requirements and proof of concept. Hardware: to be measured in task T01 (risk R02).
+PA2 feedback: none received yet. To agree: the MVP and the list of applicable national requirements.

@@ -1,21 +1,14 @@
-flowchart TB
-    UI[Web UI - Streamlit]
-    API[Backend API - FastAPI]
-    AUTH[Auth and access control]
-    TP[Excel reader and writer - openpyxl, pandas]
-    PB[Prompt builder and response parser]
-    LLM[LLM runtime - Ollama]
-    SB[Sandbox executor - Docker, no network]
-    VER[Result verifier]
-    AUD[(Audit log - SQLite)]
-    FS[(File storage)]
-    UI --> API
-    API --> AUTH
-    API --> TP
-    TP --> FS
-    API --> PB
-    PB --> LLM
-    PB --> SB
-    SB --> VER
-    VER --> API
-    API --> AUD
+flowchart LR
+    UI[Web UI: Streamlit] -->|REST| API[API: FastAPI]
+    API --> AUTH[Auth and access]
+    API --> ORC[Query pipeline]
+    ORC --> TAB[Table reader / writer]
+    ORC --> LLMC[Prompt builder and LLM client]
+    ORC --> POL[Code policy check]
+    ORC --> SB[Sandbox runner]
+    ORC --> VER[Verifier]
+    LLMC --> OL[Ollama]
+    SB --> C[[Container: worker, no network]]
+    TAB --> FS[(Files)]
+    AUTH --> DB[(SQLite)]
+    API --> AUD[Activity log] --> DB

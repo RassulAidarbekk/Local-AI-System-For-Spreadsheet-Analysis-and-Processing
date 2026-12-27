@@ -1,0 +1,7 @@
+order_id,region,product,amount,date
+1,East,Desk,300,2026-10-01
+2,South,Chair,120,2026-10-02
+3,North,Desk,250,2026-10-03
+4,East,Lamp,200,2026-10-05
+5,South,Desk,180,2026-10-07
+6,North,Chair,0,2026-10-09

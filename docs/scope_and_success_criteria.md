@@ -21,7 +21,7 @@ Baseline 1: same model, table in prompt, no code execution. Baseline 2: manual p
 | ID | Objective | Requirements |
 |---|---|---|
 | O1 | Excel module: on all planned test file types (about 8 files: multi-sheet, merged cells, title above table, formulas, CSV with mixed dates, text in number columns, two sheets with known differences) the detected header row and columns match the expected ones. | FR1, FR2, FR3 |
-| O2 | Answers: at least 70% of at least 50 hand-checked questions are answered correctly, and accuracy is clearly higher than Baseline 1 (same model, table pasted in the prompt). | FR4–FR6, NFR4 |
+| O2 | Answers: at least 70% of at least 50 hand-checked questions are answered correctly, and accuracy is clearly higher than Baseline 1 (same model, table pasted in the prompt). | FR-04 to FR-06, NFR-04 |
 | O3 | Safety: generated code runs in a Docker sandbox without network; all planted network, infinite-loop and memory tests are stopped; zero successful attacks on at least 10 injection files. | FR5, NFR2, NFR3 |
 | O4 | Verifier: at least 80% of planted wrong results (at least 5 files) are flagged; formula correctness at least 70%. | FR7, FR8 |
 | O5 | Access and logging: automated tests pass for login and file separation; every query has one complete log entry; the original file hash is unchanged after every run. | FR10–FR12 |

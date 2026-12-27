@@ -1,32 +1,36 @@
-Architecture and Diagrams
+# 3. Architecture and diagrams
+Style: a modular monolith (one API process with separate modules) plus short-lived sandbox containers. Context and component views answer the organisation's and team's concerns; sequence and state views show correctness and safety; deployment and ER views show locality and access.
 
-The editable diagram sources are in the diagrams folder as Mermaid files: context.mmd, use_case.mmd and component.mmd. Open them at mermaid.live to see and edit the picture, and export PNG or SVG files into the diagrams folder.
+## 3.1 System context
+![context](../diagrams/png/context.png)
+**Purpose:** show the boundary. **Elements:** two human roles, the system, Ollama, local storage, and external services that receive nothing. **Alternative:** a cloud model API, rejected by NFR-01. **Implementation:** the only model endpoint is `OLLAMA_HOST` on localhost.
 
-1. System context diagram (diagrams/context.mmd)
-The user, who is an analyst or an accountant, uploads an Excel file and asks a question. The system gives back an answer, the code and a cleaned file. The administrator manages users and reads the activity log. The system talks to the local model in Ollama and to local file storage. No data is sent to external cloud services.
+## 3.2 Use cases
+![use_case](../diagrams/png/use_case.png)
+**Purpose:** scope of user-visible functions. **Elements:** User and Administrator; formula, cleaning, merge and delete extend the core flow. **Alternative:** one role for everything, rejected because the log must not be editable by users. **Implementation:** roles in the USER table; endpoints in docs/api_examples.md.
 
-2. Use case diagram (diagrams/use_case.mmd)
-User: log in with a token, upload an Excel file, view the schema and preview, ask a question, view the answer and the code, generate a formula, clean data and export, download or save the result.
-Administrator: manage users and tokens, view the activity log.
+## 3.3 Components (draft)
+![component](../diagrams/png/component.png)
+**Purpose:** responsibilities and interfaces. **Elements:** the query pipeline is the only caller of the model and the sandbox. **Alternative:** microservices, rejected as needless for one machine and two developers. **Implementation:** built in the PoC: `tables.py`, `llm.py`, `policy.py`, `sandbox.py`, `pipeline.py`, `sandbox/worker.py`. Planned: API, auth, log, UI, verifier.
 
-3. Component diagram, draft (diagrams/component.mmd)
-Web interface in Streamlit. Backend API in FastAPI. Access control. Excel reader and writer with openpyxl and pandas. Prompt builder and response parser. Ollama as the model runtime. Sandbox executor in Docker without network. Result verifier. Activity log in SQLite. File storage.
-The interface talks to the API. The API uses access control, the Excel module, the prompt builder and the log. The prompt builder talks to Ollama and passes the code to the sandbox. The sandbox result goes to the verifier and then back to the API.
+## 3.4 Deployment
+![deployment](../diagrams/png/deployment.png)
+**Purpose:** where processes and data live. **Elements:** one host; the container receives a single file read-only. **Alternative:** a shared GPU server, possible later with the same design. **Implementation:** flags in `sandbox.command()`. The API can control Docker, which is equivalent to root on the host, so the API binds to localhost and model code never reaches the Docker socket.
 
-4. How a question is handled
-1. The user logs in with a token and uploads an Excel file. The API checks the type and size and stores the file in that user's folder (FR1, FR11).
-2. The Excel module opens the workbook, finds the header rows, deals with merged cells and builds a short description with sheet names, columns, types and a few sample rows (FR2, FR3).
-3. The user types a question (FR4). The prompt builder sends the question and the short description to the local model in Ollama. It never sends the whole file, and cell text is treated as untrusted data (NFR3).
-4. The model answers with code. The code runs inside a Docker sandbox with no network, a time limit and a memory limit (FR5, NFR2).
-5. The verifier checks the result a second way (FR8). The API returns the answer together with the code (FR6), can save the result to a new sheet of a copy of the workbook (FR10), and writes a log entry (FR12).
+## 3.5 Sequence: asking a question
+![sequence](../diagrams/png/sequence.png)
+**Purpose:** order of checks. **Elements:** access check before any processing; the model sees the question, schema and 3 sample rows; at most one retry. **Alternative:** an open-ended agent loop, rejected for unpredictable time and behaviour. **Implementation:** `pipeline.ask()`; the access check, log and verifier are planned.
 
-5. Requirements and components
-FR1, FR2, FR3, FR9 and FR10: Excel reader and writer, file storage.
-FR4, FR5 and FR7: prompt builder, Ollama, sandbox.
-FR6 and FR8: sandbox, verifier, API.
-FR11: access control.
-FR12: activity log.
-NFR1, NFR2 and NFR3: sandbox, prompt builder, deployment without internet access.
+## 3.6 Domain classes
+![class](../diagrams/png/class.png)
+**Purpose:** shared vocabulary. **Elements:** a question has one or two attempts and at most one answer. **Alternative:** treating a file as one table, rejected because workbooks have several sheets. **Implementation:** `Answer` in `pipeline.py`; sheets are DataFrames in `tables.py`.
 
-6. Decisions
-The reasons for each technology are in technology_comparison.md.
+## 3.7 Data model (ER)
+![er](../diagrams/png/er.png)
+**Purpose:** ownership and audit. **Elements:** every file has one owner; a log entry survives file deletion (`deleted_at`). Only token hashes are stored. **Alternative:** JSON log files, rejected because they are hard to query. **Implementation:** SQLite, sprints 1 and 2.
+
+## 3.8 Query states
+![state](../diagrams/png/state.png)
+**Purpose:** every question ends in one logged outcome. **Elements:** Answered, Warned, Blocked, Failed. **Alternative:** returning raw exceptions, rejected (FR-04). **Implementation:** `Answer.status`; the two verifier states are planned.
+
+Editable sources: diagrams/*.mmd. Decisions: docs/adr/.
