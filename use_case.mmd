@@ -1,0 +1,22 @@
+flowchart LR
+    U([User])
+    A([Administrator])
+    subgraph System[Local Spreadsheet AI System]
+        UC1(Log in with token)
+        UC2(Upload file)
+        UC3(View schema and preview)
+        UC4(Ask a question)
+        UC5(View answer and code)
+        UC6(Generate formula)
+        UC7(Clean or merge data)
+        UC8(Download result)
+        UC9(Delete own file)
+        UC10(Manage users and tokens)
+        UC11(View activity log)
+    end
+    U --- UC1 & UC2 & UC3 & UC4 & UC8
+    UC4 -. include .-> UC5
+    UC6 -. extend .-> UC4
+    UC7 -. extend .-> UC2
+    UC9 -. extend .-> UC2
+    A --- UC10 & UC11

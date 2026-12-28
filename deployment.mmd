@@ -1,0 +1,15 @@
+flowchart LR
+    B[Browser]
+    subgraph HOST["One on-premise machine"]
+        ST["Streamlit :8501"]
+        AP["FastAPI 127.0.0.1:8000"]
+        OL["Ollama 127.0.0.1:11434<br/>quantised model"]
+        DD[Docker Engine]
+        CT["Throw-away container<br/>network none, read-only, limits"]
+        VOL[("uploads/ and audit.sqlite")]
+    end
+    B -->|HTTP on localhost or LAN| ST --> AP
+    AP --> OL
+    AP --> DD --> CT
+    AP --> VOL
+    VOL -. "one file, read-only mount" .-> CT

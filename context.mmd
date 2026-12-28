@@ -1,0 +1,7 @@
+flowchart LR
+    U[User: analyst / accountant] -- "file, question" --> S((Spreadsheet AI system))
+    S -- "answer, code, new file" --> U
+    A[Administrator] -- "users, activity log" --> S
+    S <-- "prompt / code" --> L[Ollama, local model]
+    S <-- "files, log" --> F[(Local storage)]
+    S -. "no user data" .-x X[External cloud services]

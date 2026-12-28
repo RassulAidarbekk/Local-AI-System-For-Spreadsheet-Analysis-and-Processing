@@ -1,0 +1,22 @@
+erDiagram
+    direction LR
+    USER ||--o{ FILE : owns
+    USER ||--o{ QUERY_LOG : makes
+    FILE |o--o{ QUERY_LOG : concerns
+    USER { int id PK
+        string name
+        string token_hash
+        string role }
+    FILE { int id PK
+        int owner_id FK
+        string name
+        string sha256
+        datetime deleted_at }
+    QUERY_LOG { int id PK
+        int user_id FK
+        int file_id FK
+        datetime at
+        string question
+        string code
+        string outcome
+        int duration_ms }

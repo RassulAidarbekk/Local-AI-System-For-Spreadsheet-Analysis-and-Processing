@@ -1,0 +1,17 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Received
+    Received --> Generating
+    Generating --> Checking
+    Checking --> Executing: allowed
+    Checking --> Generating: blocked, 1st try
+    Checking --> Blocked: blocked, 2nd try
+    Executing --> Generating: error, 1st try
+    Executing --> Failed: timeout, memory, 2nd error
+    Executing --> Verifying: ok
+    Verifying --> Answered: match
+    Verifying --> Warned: mismatch
+    Answered --> [*]
+    Warned --> [*]
+    Blocked --> [*]
+    Failed --> [*]

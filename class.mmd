@@ -1,0 +1,13 @@
+classDiagram
+    direction LR
+    class Workbook { id; name; sha256 }
+    class Sheet { name; rows; header_row }
+    class Column { name; type }
+    class Question { text; asked_at }
+    class Attempt { number; code; status; error }
+    class Answer { result; verified; warning }
+    Workbook "1" *-- "1..*" Sheet
+    Sheet "1" *-- "1..*" Column
+    Question "*" --> "1" Workbook
+    Question "1" *-- "1..2" Attempt
+    Question "1" --> "0..1" Answer
